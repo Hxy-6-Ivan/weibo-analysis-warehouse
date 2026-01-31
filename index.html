@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微博开发者应用 - 舆情分析工具</title>
+    <meta name="description" content="这是一个用于微博舆情分析的开源工具，提供微博数据采集与分析功能。">
+    <meta name="keywords" content="微博API,舆情分析,数据采集,开发者工具">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #e6162d 0%, #ff6b6b 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .main-content {
+            flex: 3;
+            min-width: 300px;
+        }
+        
+        .sidebar {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+        
+        .card h2 {
+            color: #e6162d;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .feature-list {
+            list-style-type: none;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .tech-tag {
+            background-color: #f0f7ff;
+            color: #0066cc;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: #e6162d;
+            width: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            border-radius: 0 0 10px 10px;
+            margin-top: 20px;
+        }
+        
+        .deploy-steps {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin-top: 20px;
+        }
+        
+        .deploy-steps h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .deploy-steps ol {
+            padding-left: 20px;
+        }
+        
+        .deploy-steps li {
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chart-line"></i> 微博舆情分析工具</h1>
+            <p>一个基于微博开放平台API的舆情数据采集与分析工具，帮助开发者合规获取微博数据并进行情感分析、趋势预测等</p>
+        </header>
+        
+        <div class="content">
+            <div class="main-content">
+                <div class="card">
+                    <h2><i class="fas fa-info-circle"></i> 应用介绍</h2>
+                    <p>本应用是一个基于微博开放平台API开发的舆情分析工具，主要用于学术研究、市场分析和舆情监测。通过合规的API接口获取微博公开数据，进行情感分析、话题追踪和趋势预测。</p>
+                    
+                    <p>主要功能包括：</p>
+                    <ul class="feature-list">
+                        <li>微博公开数据采集与存储</li>
+                        <li>情感倾向分析（正面/负面/中性）</li>
+                        <li>热门话题追踪与趋势分析</li>
+                        <li>用户画像与行为分析</li>
+                        <li>数据可视化报表生成</li>
+                        <li>多维度舆情预警机制</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h2><i class="fas fa-code"></i> 技术栈</h2>
+                    <p>本应用采用以下技术栈开发：</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python 3.9+</span>
+                        <span class="tech-tag">微博开放平台API</span>
+                        <span class="tech-tag">Flask/Django 框架</span>
+                        <span class="tech-tag">MySQL/MongoDB</span>
+                        <span class="tech-tag">Redis 缓存</span>
+                        <span class="tech-tag">Jieba 分词</span>
+                        <span class="tech-tag">SnowNLP 情感分析</span>
+                        <span class="tech-tag">ECharts 可视化</span>
+                        <span class="tech-tag">Docker 容器化</span>
+                    </div>
+                </div>
+                
+                          </div>
+            
+            <div class="sidebar">
+                <div class="card">
+                    <h2><i class="fas fa-user-circle"></i> 开发者信息</h2>
+                    <div class="contact-info">
+                        <p><i class="fas fa-user"></i> 开发者：Hxy-6-Ivan</p>
+                        <p><i class="fas fa-envelope"></i> 邮箱：2363439210@qq.com</p>
+                        <p><i class="fas fa-calendar"></i> 创建时间：2025年1月</p>
+                        <p><i class="fas fa-shield-alt"></i> 状态：已提交微博开发者认证</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2><i class="fas fa-exclamation-triangle"></i> 合规声明</h2>
+                    <p>本应用严格遵守：</p>
+                    <ul class="feature-list">
+                        <li>《微博开放平台开发者协议》</li>
+                        <li>《网络安全法》相关规定</li>
+                        <li>《个人信息保护法》</li>
+                        <li>仅采集公开数据，保护用户隐私</li>
+                        <li>数据用于合法合规用途</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h2><i class="fas fa-link"></i> 相关链接</h2>
+                    <div class="contact-info">
+                        <p><i class="fab fa-github"></i> GitHub仓库：github.com/Hxy-6-Ivan/weibo-analysis-warehouse</p>
+                        <p><i class="fas fa-book"></i> 开发文档：your-docs-site.com</p>
+                        <p><i class="fab fa-weibo"></i> 微博开放平台：open.weibo.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 微博舆情分析工具 | 本页面用于微博开发者身份认证 | 最后更新：2025年1月</p>
+            <p>注意：这是一个静态展示页面，实际应用需部署后端服务</p>
+        </footer>
+    </div>
+    
+    <script>
+        // 简单的页面交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为所有卡片添加悬停效果
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // 更新年份
+            const yearSpan = document.querySelector('footer p');
+            yearSpan.textContent = yearSpan.textContent.replace('2025', new Date().getFullYear());
+            
+            // 控制台提示
+            console.log('微博开发者认证页面已加载');
+            console.log('请将此页面部署到GitHub Pages或类似服务，然后将URL填入微博开放平台');
+        });
+    </script>
+</body>
+</html>
